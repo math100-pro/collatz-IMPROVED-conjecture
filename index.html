@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Collatz Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 450px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input {
+            width: 80%;
+            padding: 8px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+        }
+        #output {
+            margin-top: 15px;
+            text-align: left;
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+        canvas {
+            margin-top: 20px;
+            width: 100%;
+            height: 200px;
+            background: #ffffff;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Collatz Analyzer</h2>
+    <input id="numInput" type="text" placeholder="Enter ANY size number">
+    <button onclick="runCollatz()">Run</button>
+
+    <div id="stats"></div>
+    <div id="output"></div>
+
+    <canvas id="graph"></canvas>
+</div>
+
+<script>
+    function collatzSequence(n) {
+        const seq = [n];
+        let peak = n;
+
+        while (n !== 1n) {
+            if (n % 2n === 0n) {
+                n = n / 2n;
+            } else {
+                n = 3n * n + 1n;
+            }
+            seq.push(n);
+            if (n > peak) peak = n;
+        }
+
+        return { seq, peak };
+    }
+
+    function runCollatz() {
+        let input = document.getElementById("numInput").value;
+
+        let n;
+        try {
+            n = BigInt(input);
+        } catch {
+            document.getElementById("output").innerText = "Enter a valid number";
+            return;
+        }
+
+        const { seq, peak } = collatzSequence(n);
+
+        document.getElementById("stats").innerHTML =
+            "<b>Steps:</b> " + (seq.length - 1
